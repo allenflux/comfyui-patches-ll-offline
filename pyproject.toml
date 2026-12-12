@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-patches-ll-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_Patches_ll with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.1.3"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-patches-ll-offline"
+Upstream = "https://github.com/lldacing/ComfyUI_Patches_ll"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_Patches_ll (Offline)"
+Icon = ""
