@@ -1,4 +1,4 @@
-# ComfyUI\_Patches\_ll · 接线图册
+# Patches ll · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -18,15 +18,7 @@
 
 工作流标识 `DitForwardOverrider`　·　菜单 `patches/dit`
 
-```mermaid
-flowchart LR
-    N["DitForwardOverrider"]
-    A["model · MODEL"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DitForwardOverrider · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -39,15 +31,7 @@ flowchart LR
 
 工作流标识 `FluxForwardOverrider`　·　菜单 `patches/dit`
 
-```mermaid
-flowchart LR
-    N["FluxForwardOverrider"]
-    A["model · MODEL"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FluxForwardOverrider · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -60,15 +44,7 @@ flowchart LR
 
 工作流标识 `VideoForwardOverrider`　·　菜单 `patches/dit`
 
-```mermaid
-flowchart LR
-    N["VideoForwardOverrider"]
-    A["model · MODEL"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VideoForwardOverrider · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -81,15 +57,7 @@ flowchart LR
 
 工作流标识 `ApplyFirstBlockCachePatch`　·　菜单 `patches/speed`
 
-```mermaid
-flowchart LR
-    N["ApplyFirstBlockCachePatch"]
-    A["model · MODEL<br/>residual_diff_threshold · FLOAT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ApplyFirstBlockCachePatch · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,15 +71,7 @@ flowchart LR
 
 工作流标识 `ApplyFirstBlockCachePatchAdvanced`　·　菜单 `patches/speed`
 
-```mermaid
-flowchart LR
-    N["ApplyFirstBlockCachePatchAdvanced"]
-    A["model · MODEL<br/>residual_diff_threshold · FLOAT<br/>start_at · FLOAT<br/>end_at · FLOAT"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ApplyFirstBlockCachePatchAdvanced · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -127,17 +87,7 @@ flowchart LR
 
 工作流标识 `ApplyTeaCachePatch`　·　菜单 `patches/speed`
 
-```mermaid
-flowchart LR
-    N["ApplyTeaCachePatch"]
-    A["model · MODEL<br/>rel_l1_thresh · FLOAT"] -->|必填| N
-    B["cache_device · COMBO<br/>wan_coefficients · COMBO"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ApplyTeaCachePatch · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -153,17 +103,7 @@ flowchart LR
 
 工作流标识 `ApplyTeaCachePatchAdvanced`　·　菜单 `patches/speed`
 
-```mermaid
-flowchart LR
-    N["ApplyTeaCachePatchAdvanced"]
-    A["model · MODEL<br/>rel_l1_thresh · FLOAT<br/>start_at · FLOAT<br/>end_at · FLOAT"] -->|必填| N
-    B["cache_device · COMBO<br/>wan_coefficients · COMBO"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ApplyTeaCachePatchAdvanced · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
