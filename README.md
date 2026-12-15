@@ -1,50 +1,73 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Patches ll · 对比启用采样缓存前后的耗时与画质"></h1>
+# Patches ll
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在模型前向计算中接入 First Block Cache 或 TeaCache。可在固定种子和提示词的情况下比较缓存配置对耗时和生成细节的影响。
+## 简介
 
-## 使用示例
+在模型前向计算中接入 First Block Cache 或 TeaCache。
 
-![固定提示词和随机种子 → 记录原始采样耗时 → 接入首块缓存重新采样 → 对比速度与画面细节](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可选择 First Block Cache 或 TeaCache
+- 首块缓存可按残差变化阈值决定是否复用结果
+- 两种缓存均提供基础与高级设置节点
+
+<a name="catalog"></a>
+
+[查看全部 7 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>测量首块缓存的采样耗时</summary>
+
+相关节点　[ApplyFirstBlockCachePatch](docs-cn/ports-01.md#node-4)
+
+![测量首块缓存的采样耗时](docs-cn/art/workflow.svg)
+
+![ApplyFirstBlockCachePatch 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>对比 FLUX 启用 TeaCache 前后的画面</summary>
+
+![对比 FLUX 启用 TeaCache 前后的画面](example/workflow_base.png)
+
+</details>
+
+<details>
+<summary>为 LTX-Video 配置推理缓存</summary>
+
+![为 LTX-Video 配置推理缓存](example/workflow_ltxvideo.png)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [ApplyFirstBlockCachePatch](docs-cn/ports-01.md#node-4)。
+
+固定提示词、种子和采样参数，先记录原始耗时。接入首块缓存或其他缓存策略后重新采样，对照耗时并检查画面细节的变化。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.1.6**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-patches-ll-offline@1.1.6 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **DitForwardOverrider**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `ApplyFirstBlockCachePatch`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [DitForwardOverrider](docs-cn/ports-01.md#node-1) | `DitForwardOverrider` | 1 / 0 | `MODEL` |
-| [FluxForwardOverrider](docs-cn/ports-01.md#node-2) | `FluxForwardOverrider` | 1 / 0 | `MODEL` |
-| [VideoForwardOverrider](docs-cn/ports-01.md#node-3) | `VideoForwardOverrider` | 1 / 0 | `MODEL` |
-| [ApplyFirstBlockCachePatch](docs-cn/ports-01.md#node-4) | `ApplyFirstBlockCachePatch` | 2 / 0 | `MODEL` |
-| [ApplyFirstBlockCachePatchAdvanced](docs-cn/ports-01.md#node-5) | `ApplyFirstBlockCachePatchAdvanced` | 4 / 0 | `MODEL` |
-| [ApplyTeaCachePatch](docs-cn/ports-01.md#node-6) | `ApplyTeaCachePatch` | 2 / 2 | `MODEL` |
-| [ApplyTeaCachePatchAdvanced](docs-cn/ports-01.md#node-7) | `ApplyTeaCachePatchAdvanced` | 4 / 2 | `MODEL` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
